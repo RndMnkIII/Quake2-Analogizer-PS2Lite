@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seed: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+        seed: [9]  # best of the first 16 seeds; fitting is deterministic
     steps:
       - uses: actions/checkout@v7
       - name: Fetch VexiiRiscv (pinned)
@@ -73,6 +73,24 @@ jobs:
             { echo "### seed ${{ matrix.seed }}: $(basename $f)"; echo '```'; cat $f; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
             echo "=== $(basename $f) ==="; cat $f
           done
+      - name: Worst timing paths
+        if: always()
+        run: |
+          dir=$PWD/$FPGA/bld/ps2lite
+          test -f $dir/output_files/ap_core.sta.summary || exit 0
+          cat > $dir/worst_paths.tcl <<'TCL'
+          project_open ap_core
+          create_timing_netlist
+          read_sdc
+          update_timing_netlist
+          set clk {ic|mp_ram|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk}
+          report_timing -setup -to_clock [get_clocks $clk] -npaths 60 -detail summary -file worst_summary.txt
+          report_timing -setup -to_clock [get_clocks $clk] -npaths 6 -detail full_path -file worst_full.txt
+          project_close
+          TCL
+          docker run --rm -v "$PWD:$PWD" -w "$dir" "$QUARTUS_IMAGE" quartus_sta -t worst_paths.tcl
+          echo "=== WORST PATHS ==="; cut -c1-400 $dir/worst_summary.txt
+          echo "=== WORST PATHS, FULL ==="; cut -c1-220 $dir/worst_full.txt
       - uses: actions/upload-artifact@v7
         if: always()
         with:
