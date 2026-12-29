@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build quake2.elf and the SD tree
-        run: make -C quake2/src/quake2
+        run: make -C quake2/src/quake2 SIZE=true  # no RISC-V binutils on the host
       - uses: actions/upload-artifact@v7
         with:
           name: sd-base
