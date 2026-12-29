@@ -11,18 +11,18 @@ Basado en openfpgaOS core 1.1.1 y Quake2 1.1.1 (ThinkElastic). Añade:
 | Semilla 9, Quartus 21.1.1 | Resultado |
 |---|---|
 | Reloj de CPU / GPU / SDRAM | 90 MHz (versión oficial: 95 MHz) |
-| Peor slack de setup / hold | +0,016 ns / +0,079 ns |
-| ALMs | 16.975 / 18.480 (92 %) |
+| Peor slack de setup / hold | +0,061 ns / +0,294 ns |
+| ALMs | 18.114 / 18.480 (98 %) |
 | Bloques M10K | 306 / 308 (99 %) |
 
 ## Instalación
-1. Abre la ejecución de Actions de este repositorio y descarga `Quake2-PS2Lite-90MHz-seed9-ok`.
+1. Abre la ejecución de Actions de este repositorio y descarga `Quake2-PS2Lite-90MHz-seed7-ok`.
 2. Haz copia del core oficial de Quake II: este paquete lo **sustituye**. Los datos del juego no cambian.
 3. Fusiona el artefacto en la raíz de la SD.
 4. En el menú del core activa **Analogizer PS/2 Lite**.
 
 ## Compilación
-Cada push compila la semilla 9 en GitHub Actions (unos 35 minutos). Cualquier cambio en el RTL
+Cada push compila la semilla 7 en GitHub Actions (unos 35 minutos). Cualquier cambio en el RTL
 invalida la semilla: edita `matrix.seed` en `.github/workflows/build.yml` para probar varias.
 El commit del submódulo de la CPU que fija openfpgaOS no está publicado; el workflow usa la punta
 de su rama pública `openfpgaos-patches`, y el Makefile comprueba el netlist de la CPU por SHA-256.
