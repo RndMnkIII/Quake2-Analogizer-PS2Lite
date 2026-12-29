@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seed: [36, 40, 1, 14]
+        seed: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
     steps:
       - uses: actions/checkout@v7
       - name: Fetch VexiiRiscv (pinned)
@@ -71,6 +71,7 @@ jobs:
           for f in $out/ap_core.fit.summary $out/ap_core.sta.summary; do
             test -f $f || continue
             { echo "### seed ${{ matrix.seed }}: $(basename $f)"; echo '```'; cat $f; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            echo "=== $(basename $f) ==="; cat $f
           done
       - uses: actions/upload-artifact@v7
         if: always()
