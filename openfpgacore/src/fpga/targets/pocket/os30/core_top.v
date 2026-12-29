@@ -423,6 +423,9 @@ wire analog_ce_pix, analog_ce_half;
 // too.  Constant 0 = "pixel enable never fires", which the pruned scanout
 // ignores entirely.
 assign {analog_ce_half, analog_ce_pix} = 2'b00;
+`elsif INCLUDE_ANALOGIZER_LITE
+// analog_ce_pix comes from analog_ce_lock, next to the LCD pixel handoff below.
+assign analog_ce_half = 1'b0;
 `else
 frac_cen #(.W(2)) pixel_cen
 (
@@ -3706,6 +3709,17 @@ assign video_hs = vidout_hs;
         if (clk_vid_90deg && !fbps_vid90_prev)
             fb_pixel_safe <= framebuffer_pixel_color;
     end
+
+`ifdef INCLUDE_ANALOGIZER_LITE
+    analog_ce_lock analog_ce_gen (
+        .clk(clk_core_49152),
+        .reset_n_vid(reset_n_vid),
+        .reset_n_analog(reset_n_analog),
+        .vid90_prev(fbps_vid90_prev),
+        .line_start(line_start),
+        .ce_pix(analog_ce_pix)
+    );
+`endif
 
     // Palette write signals from CPU
     wire        cpu_pal_wr;

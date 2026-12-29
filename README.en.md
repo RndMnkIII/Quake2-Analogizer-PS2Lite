@@ -6,7 +6,7 @@ Based on openfpgaOS core 1.1.1 and Quake2 1.1.1 (ThinkElastic). Adds:
 - PS/2 keyboard and PS/2 mouse on the Analogizer SNAC port
 - No SNAC game controllers, no other video modes, no scandoubler
 
-**Status: builds and meets timing at 90 MHz. Not yet tested on hardware.**
+**Status: RGBS raster fixed (no sync because of a phase clash). Build and hardware test pending.**
 
 | Seed 9, Quartus 21.1.1 | Result |
 |---|---|

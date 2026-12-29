@@ -6,7 +6,7 @@ Basado en openfpgaOS core 1.1.1 y Quake2 1.1.1 (ThinkElastic). Añade:
 - Teclado y ratón PS/2 en el puerto SNAC del Analogizer
 - Sin mandos SNAC, sin otros modos de vídeo, sin scandoubler
 
-**Estado: compila y cumple timing a 90 MHz. Todavía sin probar en hardware.**
+**Estado: corregido el raster RGBS (sin sincronismos por un choque de fase). Pendiente de build y de prueba en hardware.**
 
 | Semilla 9, Quartus 21.1.1 | Resultado |
 |---|---|
