@@ -1,0 +1,38 @@
+# Pocket release 2026-12-28 (openfpgaOS core 1.1.1, OS 1.1.1):
+# pocket/os.bin, ap_core.sof (os25) and these images. They carry the boot code from
+# the same firmware build as os.bin; pair them only with each other.
+# os20: CPU/memory 95/158.3 MHz, seed 67, setup +0.045 ns, worst hold +0.022 ns
+# os25: CPU/memory 100/160 MHz, seed 37, setup +0.008 ns, worst hold +0.092 ns
+# os30: CPU/memory 95/158.3 MHz, seed 60, setup +0.151 ns, worst hold +0.095 ns
+#   Quake II's own variant: make BLEND_FLOW=1, faster see-through surfaces. The other
+#   games use the os30 image of the core release.
+# The logic passes every timing check. The memory pins do not on paper: their clock
+# phase was measured on one Pocket at 158.3 MHz and is carried over to 160 MHz.
+# loader.bin unchanged. Other entries keep their prior provenance; images not
+# listed here predate this kernel. Earlier notes below describe earlier images.
+# Pocket release 2026-12-26, SDK 1.1.0 (openfpgaOS core 1.1.0, OS 1.1.0).
+# pocket/os.bin is the OS 1.1.0 kernel (sha256 1eb00b5b). All three images
+# run CPU and GPU at 95 MHz and SDRAM at 142.5 MHz and carry the boot code of
+# the same firmware link (firmware.mif b908a32d plus the SDRAM clock word);
+# pair them only with this os.bin. Built with OSxx_OPTIMIZED=1 AUDIO_BANK=1
+# FASTPATH=1 SDRAM_142=1. All paths inside the FPGA pass timing:
+# os20: seed 31, setup +0.017 ns, worst hold +0.038 ns.
+# os25: seed 31, setup +0.173 ns, worst hold +0.015 ns.
+# os30: seed 1, setup +0.135 ns, worst hold +0.094 ns.
+# The SDRAM pins cannot be signed off on paper at 142.5 MHz; clock phase and
+# read point come from a 30 minute test on one Pocket.
+# ap_core.sof is the os25 fit. loader.bin and bank.ofsf unchanged. MiSTer
+# entries are unchanged from SDK 0.9.10 and retain their prior provenance.
+# openfpgaOS runtime publish manifest — written by 'make sdk'.
+# Consumers (platforms/<t>/image.sh) verify staged artifacts against
+# these md5s; a mismatch means a hand-mixed runtime set, which boots
+# into undefined behaviour.  source: openfpgaOS core 1.1.0
+769c01d5b16c190a9d7745264e5072e4  ./bank.ofsf
+2e5435c21ecd8f018f40b3e9acc927b9  ./mister/openfpgaOS.rbf
+198dc5b243f94e8b47b81bdf4390c477  ./mister/os.bin
+6172231880aea40defe028815ec77d3b  ./pocket/ap_core.sof
+48c625e82daf68d14680893ac8cb27af  ./pocket/loader.bin
+93c3c14121c9909373314fee5d8fc264  ./pocket/os.bin
+d4bdad074e07b3edff23418e3cc28741  ./pocket/os20.rbf_r
+46a2c470e16851b819e2e1d03e20b190  ./pocket/os25.rbf_r
+eaeb70f70a4d083712f3c17c32c8cbdd  ./pocket/os30.rbf_r

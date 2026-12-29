@@ -1,0 +1,102 @@
+name: Quake II Analogizer PS/2 Lite
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      quartus_image:
+        description: Docker image with Quartus and Cyclone V support
+        default: raetro/quartus:21.1
+
+permissions:
+  contents: read
+
+env:
+  QUARTUS_IMAGE: ${{ inputs.quartus_image || 'raetro/quartus:21.1' }}
+  VEXII_SHA: 81842b296999de1087b814227bd5296bac0bf361
+  CORE: openfpgacore
+  FPGA: openfpgacore/src/fpga/targets/pocket
+
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - run: sh openfpgacore/sim/ps2lite/run.sh
+
+  game:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build quake2.elf and the SD tree
+        run: make -C quake2/src/quake2
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sd-base
+          path: quake2/build/pocket/quake2
+          if-no-files-found: error
+
+  fpga:
+    needs: [sim, game]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [36, 40, 1, 14]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch VexiiRiscv (pinned)
+        run: |
+          dir=$CORE/src/fpga/vendor/vexriscv/VexiiRiscv
+          rm -rf "$dir"
+          git clone https://github.com/openfpgaOS/VexiiRiscv.git "$dir"
+          git -C "$dir" checkout "$VEXII_SHA"
+          git -C "$dir" submodule update --init --recursive
+      - name: Prepare Quartus image
+        run: |
+          docker pull "$QUARTUS_IMAGE"
+          docker tag "$QUARTUS_IMAGE" openfpgaos-quartus-full
+      - name: Build bitstream and firmware (seed ${{ matrix.seed }})
+        run: |
+          make -C $FPGA build VARIANT=os30 OS30_PS2LITE=1 JOB=ps2lite BITSTREAM=os30 SEED=${{ matrix.seed }}
+          make -C $FPGA os VARIANT=os30
+      - name: Timing and resources
+        if: always()
+        run: |
+          out=$FPGA/bld/ps2lite/output_files
+          for f in $out/ap_core.fit.summary $out/ap_core.sta.summary; do
+            test -f $f || continue
+            { echo "### seed ${{ matrix.seed }}: $(basename $f)"; echo '```'; cat $f; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reports-seed${{ matrix.seed }}
+          path: |
+            ${{ env.FPGA }}/bld/ps2lite/output_files/*.rpt
+            ${{ env.FPGA }}/bld/ps2lite/output_files/*.summary
+          if-no-files-found: ignore
+      - uses: actions/download-artifact@v8
+        with:
+          name: sd-base
+          path: sd
+      - name: Assemble SD card package
+        id: pack
+        run: |
+          sum=$FPGA/bld/ps2lite/output_files/ap_core.sta.summary
+          test -f "$sum"
+          tag=ok
+          if grep -qE '^Slack *: *-' "$sum"; then
+            tag=TIMING-FAIL
+            echo "::warning::seed ${{ matrix.seed }} does not meet timing"
+          fi
+          cp $CORE/build/pocket/Cores/ThinkElastic.openfpgaOS/os30.rbf_r sd/Cores/thinkelastic.quake2/os30.rbf_r
+          cp $CORE/src/firmware/os/bld/pocket/os.bin sd/Assets/quake2/common/os.bin
+          rm -rf sd/mister
+          echo "name=Quake2-PS2Lite-seed${{ matrix.seed }}-$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.pack.outputs.name }}
+          path: sd
