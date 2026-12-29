@@ -13,7 +13,9 @@ permissions:
 
 env:
   QUARTUS_IMAGE: ${{ inputs.quartus_image || 'raetro/quartus:21.1' }}
-  VEXII_SHA: 81842b296999de1087b814227bd5296bac0bf361
+  # openfpgaOS pins 81842b2, which is not published. This is the tip of its public
+  # openfpgaos-patches branch. The Makefile checks the CPU netlist by SHA-256.
+  VEXII_SHA: 580b76c3868512c8316bb7a3d3add81cad49a0dc
   CORE: openfpgacore
   FPGA: openfpgacore/src/fpga/targets/pocket
 
