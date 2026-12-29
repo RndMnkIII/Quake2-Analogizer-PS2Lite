@@ -1925,13 +1925,17 @@ end
 always @(posedge clk_74a) begin
     if (bridge_wr) begin
         casex (bridge_addr)
-`ifdef INCLUDE_ANALOGIZER
+// Both Analogizer builds (full and PS/2 Lite) need the menu setting: without
+// this write arm the register stays at 0 and RGBS + PS/2 are optimised away.
+`ifdef ANALOG_RASTER_BUILD
         32'hF7000000: analogizer_settings <= {
         bridge_wr_data[7:0],
         bridge_wr_data[15:8],
         bridge_wr_data[23:16],
         bridge_wr_data[31:24]};
+`endif
 
+`ifdef INCLUDE_ANALOGIZER
         32'hF7000004: signed_hoff <= {
         bridge_wr_data[7:0],
         bridge_wr_data[15:8],
