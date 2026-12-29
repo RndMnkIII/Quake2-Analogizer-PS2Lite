@@ -6,23 +6,23 @@ Based on openfpgaOS core 1.1.1 and Quake2 1.1.1 (ThinkElastic). Adds:
 - PS/2 keyboard and PS/2 mouse on the Analogizer SNAC port
 - No SNAC game controllers, no other video modes, no scandoubler
 
-**Status: RGBS raster fixed (no sync because of a phase clash). Build and hardware test pending.**
+**Status: builds and meets timing at 90 MHz. PS/2 tested on hardware in an earlier build; the fixed RGBS output is pending a test.**
 
 | Seed 9, Quartus 21.1.1 | Result |
 |---|---|
 | CPU / GPU / SDRAM clock | 90 MHz (official build: 95 MHz) |
-| Worst setup / hold slack | +0.061 ns / +0.294 ns |
-| ALMs | 18,114 / 18,480 (98 %) |
+| Worst setup / hold slack | +0.200 ns / +0.054 ns |
+| ALMs | 18,168 / 18,480 (98 %) |
 | M10K blocks | 306 / 308 (99 %) |
 
 ## Install
-1. Open the Actions run of this repository and download `Quake2-PS2Lite-90MHz-seed7-ok`.
+1. Open the Actions run of this repository and download `Quake2-PS2Lite-90MHz-seed3-ok`.
 2. Back up the official Quake II core: this package **replaces** it. Game data is unchanged.
 3. Merge the artifact into the SD card root.
 4. In the core menu enable **Analogizer PS/2 Lite**.
 
 ## Build
-Every push builds seed 7 in GitHub Actions (about 35 minutes). Any RTL change invalidates the
+Every push builds seed 3 in GitHub Actions (about 35 minutes). Any RTL change invalidates the
 seed: edit `matrix.seed` in `.github/workflows/build.yml` to try several.
 The CPU submodule commit pinned by openfpgaOS is not published; the workflow uses the tip of
 its public `openfpgaos-patches` branch, and the Makefile checks the CPU netlist by SHA-256.
