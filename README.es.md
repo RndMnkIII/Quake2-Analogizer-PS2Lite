@@ -6,14 +6,26 @@ Basado en openfpgaOS core 1.1.1 y Quake2 1.1.1 (ThinkElastic). Añade:
 - Teclado y ratón PS/2 en el puerto SNAC del Analogizer
 - Sin mandos SNAC, sin otros modos de vídeo, sin scandoubler
 
-**Estado: solo simulado y revisado sintácticamente. Sin sintetizar ni probar en hardware.**
+**Estado: compila y cumple timing a 90 MHz. Todavía sin probar en hardware.**
+
+| Semilla 9, Quartus 21.1.1 | Resultado |
+|---|---|
+| Reloj de CPU / GPU / SDRAM | 90 MHz (versión oficial: 95 MHz) |
+| Peor slack de setup / hold | +0,016 ns / +0,079 ns |
+| ALMs | 16.975 / 18.480 (92 %) |
+| Bloques M10K | 306 / 308 (99 %) |
+
+## Instalación
+1. Abre la ejecución de Actions de este repositorio y descarga `Quake2-PS2Lite-90MHz-seed9-ok`.
+2. Haz copia del core oficial de Quake II: este paquete lo **sustituye**. Los datos del juego no cambian.
+3. Fusiona el artefacto en la raíz de la SD.
+4. En el menú del core activa **Analogizer PS/2 Lite**.
 
 ## Compilación
-1. Crea un repositorio vacío en GitHub, descomprime ahí, y haz `git add -A -f`, commit y push.
-2. El workflow de Actions compila cuatro semillas. El resumen de cada una muestra recursos y timing.
-3. Descarga un artefacto `Quake2-PS2Lite-seedN-ok` y fusiónalo en la raíz de la SD.
-   **Sustituye** al core oficial de Quake II: haz copia antes. Los datos del juego no cambian.
-4. En el menú del core activa **Analogizer PS/2 Lite**.
+Cada push compila la semilla 9 en GitHub Actions (unos 35 minutos). Cualquier cambio en el RTL
+invalida la semilla: edita `matrix.seed` en `.github/workflows/build.yml` para probar varias.
+El commit del submódulo de la CPU que fija openfpgaOS no está publicado; el workflow usa la punta
+de su rama pública `openfpgaos-patches`, y el Makefile comprueba el netlist de la CPU por SHA-256.
 
 ## Conexión (SNAC, igual que el core Amiga, con el conversor de niveles blue212)
 | Señal | Pin de cartucho |
@@ -30,9 +42,8 @@ Basado en openfpgaOS core 1.1.1 y Quake2 1.1.1 (ThinkElastic). Añade:
 - `quake2/src/quake2/openfpga/input_of.c`: soporte de ratón (botones MOUSE1-3, `sensitivity`, `m_yaw`, `m_pitch`)
 - `quake2/dist/.../interact.json`: un único interruptor de Analogizer
 
-## Riesgos
-- **Puede no caber.** La imagen os30 original usa cerca del 97% de la lógica y deja unos 9 bloques M10K; el raster 240p necesita 8.
-- El proyecto apunta a Quartus 25.1; el workflow usa 21.1 por defecto (se cambia con `quartus_image`).
-- El bitstream oficial de Quake II usa `BLEND_FLOW`, que no está en el código público. Las superficies translúcidas irán más lentas.
+## Limitaciones
+- Reloj de CPU, GPU y memoria un 5 % más lento que en la versión oficial. A 95 MHz, 16 semillas no cumplieron timing (la mejor, -0,105 ns).
+- El bitstream oficial de Quake II usa `BLEND_FLOW`, que no está en el código público: las superficies translúcidas van más lentas.
 - El juego se compila sin optimización guiada por perfil; la velocidad puede diferir de la versión oficial.
 - El teclado, ratón y mandos 3-4 del Dock no se pasan en esta compilación.
