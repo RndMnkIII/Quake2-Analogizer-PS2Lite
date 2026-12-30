@@ -908,6 +908,7 @@ set_global_assignment -name SYSTEMVERILOG_FILE ps2lite/ps2_mouse.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ps2lite/ps2_km_apf.sv
 set_global_assignment -name VERILOG_FILE ps2lite/analogizer_rgbs_pins.v
 set_global_assignment -name VERILOG_FILE ps2lite/analog_ce_lock.v
+set_global_assignment -name VERILOG_FILE ps2lite/analog_csync.v
 # PSX SNAC: upstream Analogizer DualShock decoder (instantiated in axi_periph_slave.v)
 set_global_assignment -name SYSTEMVERILOG_FILE third_party/analogizer/analogizer_psx.sv
 set_global_assignment -name VERILOG_FILE third_party/analogizer/dualshock_controller.v

@@ -454,7 +454,17 @@ wire        analogizer_scan_vblank;
 wire        analogizer_scan_hsync;
 wire        analogizer_scan_vsync;
 wire        analogizer_scan_blankn = ~(analogizer_scan_hblank | analogizer_scan_vblank);
+`ifdef INCLUDE_ANALOGIZER_LITE
+wire        analogizer_scan_csync;
+analog_csync analog_csync_i (
+    .clk(clk_core_49152),
+    .hsync(analogizer_scan_hsync),
+    .vsync(analogizer_scan_vsync),
+    .csync(analogizer_scan_csync)
+);
+`else
 wire        analogizer_scan_csync = ~(analogizer_scan_hsync ^ analogizer_scan_vsync);
+`endif
 
 wire        analogizer_cart_clk = analogizer_15khz_core ? clk_core_12288 : clk_vid;
 // Source the Analogizer from the scanout's dedicated analog fetch (its OWN
@@ -2774,7 +2784,13 @@ assign video_hs = vidout_hs;
     // ceiling -> intermittent black LCD. Pin full-raster to V_TOTAL=525 (60.0 Hz,
     // and 525 > active-end 498 so no truncation). VRR is unchanged for the
     // normal LCD slots and the 15 kHz/SCART path.
+    // PS/2 Lite CRT: the 240p raster has 262 lines = 524 LCD lines and re-aligns
+    // on every LCD wrap. Any other V_TOTAL cuts its last line short each frame,
+    // which bends the top of the picture, so VRR is off while Analogizer is on.
     wire [9:0] vrr_vt_safe =
+`ifdef INCLUDE_ANALOGIZER_LITE
+        analogizer_ena_vid ? 10'd524 :
+`endif
         analogizer_full_raster_vid ? CRT_V_TOTAL_DEFAULT :
         (vrr_vt_clamped < crt_v_total_min) ? crt_v_total_min : vrr_vt_clamped;
 
