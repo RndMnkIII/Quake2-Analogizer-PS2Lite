@@ -2,6 +2,7 @@ name: Quake II Analogizer PS/2 Lite
 
 on:
   push:
+    paths-ignore: ['**.md', 'docs/**', 'release/**', '.github/workflows/release.yml']
   workflow_dispatch:
     inputs:
       quartus_image:
@@ -113,7 +114,7 @@ jobs:
             tag=TIMING-FAIL
             echo "::warning::seed ${{ matrix.seed }} does not meet timing"
           fi
-          cp $CORE/build/pocket/Cores/ThinkElastic.openfpgaOS/os30.rbf_r sd/Cores/thinkelastic.quake2/os30.rbf_r
+          cp $CORE/build/pocket/Cores/ThinkElastic.openfpgaOS/os30.rbf_r sd/Cores/RndMnkIII.Quake2-Analogizer-PS2Lite/os30.rbf_r
           cp $CORE/src/firmware/os/bld/pocket/os.bin sd/Assets/quake2/common/os.bin
           rm -rf sd/mister
           echo "name=Quake2-PS2Lite-90MHz-seed${{ matrix.seed }}-$tag" >> "$GITHUB_OUTPUT"

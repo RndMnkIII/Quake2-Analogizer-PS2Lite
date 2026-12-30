@@ -1,0 +1,4 @@
+Quake II - Analogizer PS/2 Lite (REDUCED Analogizer support, demo build)
+RGBS 15 kHz video + PS/2 keyboard and mouse only. No SNAC gamepads.
+Based on openfpgaOS and its Quake II port by ThinkElastic. Thank you!
+Menu: Analogizer PS/2 Lite = On.  No Analogizer Toolbox setup needed.
