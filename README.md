@@ -46,7 +46,7 @@ Same wiring as the Analogizer Amiga core. It needs the blue212 level converter.
 
 ![Keyboard and mouse controls](docs/controls_en.png)
 
-These are Quake II's classic default bindings. The game reads them from `default.cfg` inside your `pak0.pak`, so another edition of the data may differ. Check or change them in **Options → Customize Controls**. Arrows turn; `,` and `.` step sideways; the mouse always looks around.
+These are Quake II's classic default bindings. The game reads them from `default.cfg` inside your `pak0.pak`, so another edition of the data may differ. Check or change them in **Options → Customize Controls**. Arrows turn; `,` and `.` step sideways; the mouse always looks around. **The middle button (`MOUSE3`) has no action assigned:** pick one in that menu.
 
 **Prefer WASD?** Rebind in that menu: forward W, back S, step left A, step right D.
 

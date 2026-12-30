@@ -46,7 +46,7 @@ Igual que el core Amiga de Analogizer. Necesita el conversor de niveles blue212.
 
 ![Controles de teclado y ratón](docs/controls_es.png)
 
-Son los controles clásicos por defecto de Quake II. El juego los lee del `default.cfg` de tu `pak0.pak`, así que otra edición de los datos puede variar. Compruébalos o cámbialos en **Options → Customize Controls**. Las flechas giran; `,` y `.` dan pasos laterales; el ratón siempre mira.
+Son los controles clásicos por defecto de Quake II. El juego los lee del `default.cfg` de tu `pak0.pak`, así que otra edición de los datos puede variar. Compruébalos o cámbialos en **Options → Customize Controls**. Las flechas giran; `,` y `.` dan pasos laterales; el ratón siempre mira. **El botón central (`MOUSE3`) no tiene ninguna acción asignada:** elígela en ese menú.
 
 **¿Prefieres WASD?** Reasígnalo en ese menú: avanzar W, retroceder S, paso izquierdo A, paso derecho D.
 

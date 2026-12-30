@@ -23,6 +23,10 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >
-          gh release create v1.0.0 *.zip --target "$GITHUB_SHA"
-          --title "Quake II Analogizer PS/2 Lite 1.0.0" --notes-file release/NOTES.md
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 *.zip --clobber
+          else
+            gh release create v1.0.0 *.zip --target "$GITHUB_SHA" \
+              --title "Quake II Analogizer PS/2 Lite 1.0.0" --notes-file release/NOTES.md
+          fi
