@@ -19,6 +19,7 @@ docs.mkdir()
 for src, dst in [("README.md", "README.md"), ("README.es.md", "README.es.md"),
                  ("docs/controls_en.png", "docs/controls_en.png"),
                  ("docs/controls_es.png", "docs/controls_es.png"),
+                 ("docs/setup.jpg", "docs/setup.jpg"),
                  ("quake2/LICENSE", "LICENSE-openfpgaos-sdk"),
                  ("quake2/NOTICE", "NOTICE-openfpgaos-sdk"),
                  ("quake2/src/quake2/LICENSE", "LICENSE-quake2"),

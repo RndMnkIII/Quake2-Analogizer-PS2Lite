@@ -6,6 +6,10 @@
 
 Core id: `RndMnkIII.Quake2-Analogizer-PS2Lite` · version 1.0.0 · [Download](https://github.com/RndMnkIII/Quake2-Analogizer-PS2Lite/releases/latest)
 
+![Quake II on an Analogue Pocket with Analogizer, a Sony HR Trinitron monitor and a PS/2 keyboard and mouse](docs/setup.jpg)
+
+*Analogue Pocket + Analogizer, RGBS to a Sony HR Trinitron monitor, PS/2 keyboard and mouse.*
+
 ## Thanks
 
 All the credit for the core belongs to **ThinkElastic**, author of [openfpgaOS](https://github.com/openfpgaOS) and of its Quake II port for the Pocket. Thank you for making it and publishing the sources. This build also stands on [Yamagi Quake II](https://github.com/yquake2/yquake2) and on Quake II by id Software. Please do not report problems of this build to the original authors.
