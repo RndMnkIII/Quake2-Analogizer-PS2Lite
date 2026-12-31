@@ -9,8 +9,11 @@ OLD = "thinkelastic.quake2"
 sd = Path(sys.argv[1])
 dist = Path("quake2/dist/quake2")
 
-(sd / "Cores" / OLD).rename(sd / "Cores" / ID)
-(sd / "Assets/quake2" / OLD).rename(sd / "Assets/quake2" / ID)
+for d in (sd / "Cores", sd / "Assets/quake2"):
+    if (d / OLD).exists():
+        (d / OLD).rename(d / ID)
+assert (sd / "Cores" / ID / "os30.rbf_r").is_file()
+assert not (sd / "Cores" / OLD).exists()
 for name in ("core.json", "info.txt"):
     shutil.copy(dist / "Cores" / ID / name, sd / "Cores" / ID / name)
 
@@ -31,7 +34,7 @@ for tree in ("quake2", "openfpgacore"):
     shutil.copytree(f"{tree}/LICENSES", docs / "LICENSES", dirs_exist_ok=True)
 
 assert not list(sd.rglob("*.pak")), "game data must never be shipped"
-out = f"{ID}_1.0.0_2026-12-30.zip"
+out = f"{ID}_1.0.1_2026-12-31.zip"
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     for f in sorted(sd.rglob("*")):
         if f.is_file():

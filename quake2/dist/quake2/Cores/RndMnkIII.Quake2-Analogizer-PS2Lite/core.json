@@ -9,8 +9,8 @@
       "description": "Quake II - reduced Analogizer PS/2 Lite demo",
       "author": "RndMnkIII",
       "url": "https://github.com/RndMnkIII/Quake2-Analogizer-PS2Lite",
-      "version": "1.0.0",
-      "date_release": "2026-12-30"
+      "version": "1.0.1",
+      "date_release": "2026-12-31"
     },
     "framework": {
       "target_product": "Analogue Pocket",

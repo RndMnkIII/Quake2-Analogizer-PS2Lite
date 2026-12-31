@@ -4,7 +4,7 @@
 
 > **This is a version with REDUCED Analogizer support.** It only exists to show how the game works with a **PS/2 keyboard and mouse**. It is not a full Analogizer port.
 
-Core id: `RndMnkIII.Quake2-Analogizer-PS2Lite` · version 1.0.0 · [Download](https://github.com/RndMnkIII/Quake2-Analogizer-PS2Lite/releases/latest)
+Core id: `RndMnkIII.Quake2-Analogizer-PS2Lite` · version 1.0.1 · [Download](https://github.com/RndMnkIII/Quake2-Analogizer-PS2Lite/releases/latest)
 
 ![Quake II on an Analogue Pocket with Analogizer, a Sony HR Trinitron monitor and a PS/2 keyboard and mouse](docs/setup.jpg)
 
@@ -64,7 +64,7 @@ The Pocket buttons keep working too. The Pause key and the mouse wheel are not s
 
 ## Build and source
 
-The released binaries were built from commit `aefb369` with Quartus 21.1.1 (seed 3: setup +0.200 ns, hold +0.054 ns, 98 % ALMs, 306/308 M10K) and tested on hardware. GitHub Actions builds it; any RTL change needs a new seed sweep (`matrix.seed` in `.github/workflows/build.yml`). The CPU commit pinned upstream is not published, so the workflow uses the tip of the public `openfpgaos-patches` branch of VexiiRiscv.
+The released binaries were built from commit `9fa1cc5` with Quartus 21.1.1 (seed 23: setup +0.003 ns, 98 % ALMs). GitHub Actions builds it; any RTL change needs a new seed sweep (`matrix.seed` in `.github/workflows/build.yml`). The CPU commit pinned upstream is not published, so the workflow uses the tip of the public `openfpgaos-patches` branch of VexiiRiscv.
 
 Main changes: `openfpgacore/.../ps2lite/` (PS/2 and RGBS), `os30/core_top.v`, mouse support in `quake2/src/quake2/openfpga/input_of.c`, and a single menu option in `interact.json`.
 
