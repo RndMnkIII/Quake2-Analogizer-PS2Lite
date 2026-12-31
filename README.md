@@ -64,7 +64,7 @@ The Pocket buttons keep working too. The Pause key and the mouse wheel are not s
 
 ## Build and source
 
-The released binaries were built from commit `9fa1cc5` with Quartus 21.1.1 (seed 23: setup +0.003 ns, 98 % ALMs). GitHub Actions builds it; any RTL change needs a new seed sweep (`matrix.seed` in `.github/workflows/build.yml`). The CPU commit pinned upstream is not published, so the workflow uses the tip of the public `openfpgaos-patches` branch of VexiiRiscv.
+The released binaries were built from commit `9fa1cc5` with Quartus 21.1.1 (seed 23: setup +0.003 ns, 98 % ALMs) and tested on hardware. GitHub Actions builds it; any RTL change needs a new seed sweep (`matrix.seed` in `.github/workflows/build.yml`). The CPU commit pinned upstream is not published, so the workflow uses the tip of the public `openfpgaos-patches` branch of VexiiRiscv.
 
 Main changes: `openfpgacore/.../ps2lite/` (PS/2 and RGBS), `os30/core_top.v`, mouse support in `quake2/src/quake2/openfpga/input_of.c`, and a single menu option in `interact.json`.
 
